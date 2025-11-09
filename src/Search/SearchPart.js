@@ -3,12 +3,16 @@ import { Swiper, SwiperSlide } from "swiper/react";
 import Header from '../Header/Header'
 import { useParams } from "react-router-dom"
 import '../css/SearchPart-style.css'
-import { SearchRoute } from './utils/searchRoutes.js'
+import { Toaster, toast } from 'sonner'
+import { SearchRoute, toBasketRoute, link } from './utils/searchRoutes.js'
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios'
 import BottomFooter from '../BottomFooter/BottomFooter.js';
+import { io } from 'socket.io-client';
 
-function SearchPart() {
+const socket = io(link);
+
+function SearchPart({ currentUser }) {
   const navigate = useNavigate();
 
   const [ noResultText, setNoResultText ] = useState("")
@@ -41,6 +45,25 @@ function SearchPart() {
     };
     callAsync();
 }, [searchResult]);
+
+  const toBasket = async(id) => {
+        if(!localStorage.getItem("current-user")) {
+            toast.error("Please sign in for shop!", {
+                position: "bottom-center",
+                duration: 3000
+            })
+        } else {
+            navigate('/basket')
+
+            try {
+                await axios.post(toBasketRoute, { myId: currentUser._id, id });
+            } catch(err) {
+                console.error(err);
+            }
+
+            socket.emit('refresh-basket-products')
+        }
+    }
 
   return (
     <>
@@ -92,6 +115,7 @@ function SearchPart() {
                                 <button 
                                     onClick={(e) => {
                                         e.stopPropagation();
+                                        toBasket(item._id);
                                     }}
                                     id='toBasket'>
                                     <img src='/shopImages/shopping-cart.png'/>
@@ -103,6 +127,8 @@ function SearchPart() {
                : ''
             }
         </section>
+
+        <Toaster richColors/>
     </>
   )
 }

@@ -7,7 +7,7 @@ import { Toaster, toast } from 'sonner'
 import { useNavigate } from 'react-router-dom';
 import { io } from 'socket.io-client';
 
-const socket = io(link)
+const socket = io(link);
 
 function ShopPart({ currentUser }) {
     const navigate = useNavigate();
@@ -95,7 +95,7 @@ function ShopPart({ currentUser }) {
 
             socket.emit('refresh-basket-products')
         }
-    }
+    };
 
   return (
     <>
@@ -280,7 +280,7 @@ function ShopPart({ currentUser }) {
                                 <button 
                                     onClick={(e) => {
                                         e.stopPropagation();
-                                        toBasket(item._id)
+                                        toBasket(item._id);
                                     }}
                                     id='toBasket'>
                                     <img src='/shopImages/shopping-cart.png'/>

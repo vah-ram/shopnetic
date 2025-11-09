@@ -15,13 +15,13 @@ function Login() {
     position: "bottom-right",
     duration: 3000,
     swipeDirection: "right"
-  }
+  };
 
   useEffect(() => {
-      if(localStorage.getItem("current-user")) {
-        navigate('/')
-      }
-    }, []);
+    if(localStorage.getItem("current-user")) {
+      navigate('/')
+    }
+  }, []);
 
     const handleSubmit = async() => {
         if(handleValidation()) {
